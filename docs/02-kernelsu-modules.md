@@ -55,12 +55,12 @@ a0-privacy-settings     ← fragile: binder to SettingsProvider（少上报/少�
 a0b-safety-off          ← fragile: binder to SettingsProvider（关安全检测，语义与 a0 相反）
 a1-privacy-ops          ← binder to AppOpsService
 a2-honor-ads-freeze     ← pm, light
-a3-honor-ads-components ← pm × 124, heaviest
+a3-honor-ads-components ← pm × 134, heaviest
 a4-abox-lockdown        ← iptables, independent
 a5-notif-channels       ← app_process + binder to NotificationManagerService
 ```
 
-Do the fragile binder work **before** the heavy `pm` storm. Disabling 124 components can make
+Do the fragile binder work **before** the heavy `pm` storm. Disabling 134 components can make
 `settings` temporarily refuse transactions; running it first avoids that window.
 
 ## Gotcha 1 — `cmd` eats stdin inside `while read … < file`

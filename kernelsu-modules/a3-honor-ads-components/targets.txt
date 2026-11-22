@@ -122,3 +122,13 @@ com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.admob.AdmobAd
 com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.applovin.AppLovinAdapterProvider
 com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.mintegral.MintegralAdapterProvider
 com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.yandex.YandexAdapterProvider
+com.hihonor.dz.reader/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.permission.PermissionActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.widget.web.WebCommonActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.widget.web.WebVideoActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.interstitial.InterstitialActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.reward.RewardActivity

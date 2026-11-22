@@ -110,7 +110,7 @@ install.sh                  copy modules into /data/adb/modules (requires root)
 | `a0b-safety-off` | **16 项全是关掉 Honor 的安全检测**：HiSafeManager 广告/病毒/手机扫描 3 · 反诈提醒与云端核查 4 · 支付风险提醒 1 · WiFi 云端安全检测 1 · AI 诈骗/换脸/会中伪造检测 7 | `keys.txt` | `settings put`（同一手段，独立开关） | **诈骗提醒、病毒扫描、换脸检测全部回来**（这也正是默认要有它们的原因） |
 | `a1-privacy-ops` | 9 个系统/服务包不许读「你在用哪些 App」；百度网盘不要短信/通讯录/通话记录 | `usage-stats-pkgs.txt` `appops.conf` | `cmd appops` + `pm revoke` | 使用统计被读取，网盘恢复三项权限 |
 | `a2-honor-ads-freeze` | 9 个广告位宿主整包冻结 | `pkgs.txt` | `pm disable-user` | 负一屏、杂志锁屏、快应用/快游戏、元服务、壁纸、遥测推送全部复活 |
-| `a3-honor-ads-components` | 13 个系统包里的 124 个 `com.hihonor.adsdk.*` 组件禁用（119 落地 Activity + 5 适配器 Provider） | `targets.txt` | `pm disable`（组件级） | 广告落地页/激励视频能打开，包本身还在 |
+| `a3-honor-ads-components` | 14 个包（13 系统应用 + 荣耀阅读）里的 134 个 `com.hihonor.adsdk.*` 组件禁用（129 落地 Activity + 5 适配器 Provider） | `targets.txt` | `pm disable`（组件级） | 广告落地页/激励视频能打开，包本身还在 |
 | `a4-abox-lockdown` | 不让本机其他 App 扫到代理端口 | `lockdown.sh` 里的 `PORTS` | `iptables REJECT`（仅 `iif lo`） | 本机任意 App 可连 10810/65535，扫得出透明代理 |
 | `a5-notif-channels` | 关闭 32 条选定通知渠道，含营销及部分应用市场功能渠道 | `channels.tsv` | `app_process` + `NotificationManager.updateNotificationChannel` | 按清单中的 importance 恢复，并非完整原始渠道备份 |
 
@@ -170,7 +170,7 @@ su -c 'ksud module action a5-notif-channels'      # 营销通知渠道：封禁 
 ```
 
 Execution order is alphabetical by module id, which is why the ids are `a0`…`a5`:
-the fragile `settings` writes run first, the heavy 124× `pm disable` runs later.
+the fragile `settings` writes run first, the heavy 134× `pm disable` runs later.
 
 ## Safety notes
 
