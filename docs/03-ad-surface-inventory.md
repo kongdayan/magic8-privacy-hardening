@@ -62,7 +62,7 @@ No intent-filter ⇒ only the SDK can start them ⇒ removing them cannot break 
   `com.hihonor.hiboard`, `com.hihonor.magazine`, `com.hihonor.livewallpaper.paradise`,
   `com.hihonor.hiviewpush`, `com.hihonor.hiviewtunnel`, `com.hihonor.quickengine`,
   `com.hihonor.quickgame`, `com.honor.yoyocards`, `com.android.adservices.api`
-- **`a3` — 134 components** across 13 system packages plus the bundled Honor Reader (129 activities + the 5 thememanager
+- **`a3` — 152 components** across 13 system packages plus the bundled Honor Reader (including 18 components added in 11.0.0.117 for search/wallet/scenariomanager; 142 activities + 10 adapter providers
   adapter providers), e.g. messaging app, install wizard, wallet, calendar, browser,
   weather, search, cloud, dock bar, scenario manager, theme store, two IMEs.
 

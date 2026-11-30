@@ -1,0 +1,6 @@
+id=a6-antifraud-off
+name=关闭反诈检测链路
+version=1.0
+versionCode=1
+author=kongdayan
+description=冻结荣耀反诈与杀毒插件宿主（com.hihonor.securitypluginbase，含安天/360 引擎），并关闭 AI 通话换脸/变声检测与系统管家云端策略下发（hsm.policy.status）。可一键恢复。

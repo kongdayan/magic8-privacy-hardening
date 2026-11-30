@@ -1,6 +1,6 @@
 id=a5-notif-channels
 name=减少营销通知
-version=1.2
-versionCode=3
+version=1.4
+versionCode=5
 author=kongdayan
-description=自动关闭清单内 32 个通知渠道，不关闭整个应用的通知权限。当前清单也含应用市场更新、安装和检测通知；清单以外的渠道保持不变。
+description=按精确清单管理 38 个通知渠道（营销/推荐 + 少量应用市场通知）。安全读取原渠道、仅改重要性，不新建渠道；修复 pm 繁忙时的 pmap 重试与 uid 回退查询。

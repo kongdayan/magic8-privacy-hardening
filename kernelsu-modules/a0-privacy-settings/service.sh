@@ -16,6 +16,7 @@ if [ "$STATE" = restore ]; then
     [ -z "$ns" ] && continue
     if [ "$k" = RFTrackFlag ]; then sput "$ns" "$k" on; else sput "$ns" "$k" 1; fi
   done < "$MODDIR/keys.txt"
+  sput secure oaid_limit_state false
   sput secure intercept_deeplink_protocols "$DEFAULT"
   log "done state=restore"; exit 0
 fi
@@ -33,6 +34,13 @@ while read -r ns k v; do
   [ $ok -eq 0 ] && { log "REBOUND $ns/$k want=$v got=$(sget "$ns" "$k")"; F=$((F+1)); }
 done < "$MODDIR/keys.txt"
 
+# MagicOS 11 OAID 限制态语义：空串 "" 为限制跟踪（1/true/0/false 均显示允许）。
+# 注意：不要删除或清空 secure/oaid，否则 com.hihonor.id 会触发重建并把 oaid_limit_state 写回 false。
+cur_oaid=$(sget secure oaid_limit_state)
+if [ "$cur_oaid" != "" ] && [ "$cur_oaid" != "null" ]; then
+  sput secure oaid_limit_state ""
+fi
+
 DP=$(cat "$MODDIR/deeplink.json" 2>/dev/null)
 if [ -n "$DP" ] && [ "$(sget secure intercept_deeplink_protocols)" != "$DP" ]; then sput secure intercept_deeplink_protocols "$DP"; fi
-log "done state=apply rebound=$F"
+log "done state=apply rebound=$F oaid_limit=[$(sget secure oaid_limit_state)]"

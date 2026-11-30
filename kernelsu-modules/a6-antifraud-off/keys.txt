@@ -1,0 +1,3 @@
+secure ai_face_call_detect_switch 0
+secure ai_voice_call_detect_switch 0
+system hsm.policy.status 0

@@ -15,7 +15,7 @@ for d in "$SRC"/*/; do
   cp -f "$d"* "$DST/$m"/ 2>/dev/null
   chmod 755 "$DST/$m"/*.sh 2>/dev/null
   chmod 644 "$DST/$m"/module.prop "$DST/$m"/state 2>/dev/null
-  chmod 644 "$DST/$m"/*.txt "$DST/$m"/*.json "$DST/$m"/*.conf 2>/dev/null
+  chmod 644 "$DST/$m"/*.txt "$DST/$m"/*.json "$DST/$m"/*.conf "$DST/$m"/*.tsv "$DST/$m"/*.dex 2>/dev/null
   rm -f "$DST/$m/disable"
   sh "$DST/$m/service.sh" >/dev/null 2>&1 && echo "    applied" || echo "    service.sh returned non-zero"
   tail -1 "/data/local/tmp/$m.log" 2>/dev/null | sed 's/^/    /'

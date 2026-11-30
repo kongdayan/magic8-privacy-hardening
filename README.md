@@ -64,7 +64,7 @@ and the KernelSU modules in this repo do that automatically the moment root appe
 ## Layout
 
 ```
-kernelsu-modules/          seven independent KernelSU modules (per-module table below)
+kernelsu-modules/          eight independent KernelSU modules (per-module table below)
 docs/
   01-persistence-model.md          what survives reboot vs what does not
   02-kernelsu-modules.md           module structure, execution order, four gotchas
@@ -94,10 +94,11 @@ install.sh                  copy modules into /data/adb/modules (requires root)
 | `a3-honor-ads-components` | 关闭荣耀广告组件 |
 | `a4-abox-lockdown` | 代理本地端口限制 |
 | `a5-notif-channels` | 减少营销通知 |
+| `a6-antifraud-off` | 关闭反诈检测链路 |
 
-名称不改变功能范围。a5 的现有 32 条清单还包括应用市场的更新、安装和检测渠道，并非全部为纯营销；本次未调整清单。停用模块仅停止后续自动执行，已持久化的修改仍可能保留；现有 restore 也并非全部按安装前真实原值恢复。
+名称不改变功能范围。a5 的现有 38 条清单还包括少量应用市场通知渠道，并非全部为纯营销；仅修改已存在渠道的重要性，不新建渠道。停用模块仅停止后续自动执行，已持久化的修改仍可能保留；现有 restore 也并非全部按安装前真实原值恢复。
 
-每行一句话说清「做什么 / 数据在哪 / 用什么手段 / 关掉会失去什么」。七个模块**不共享任何一行配置**，
+每行一句话说清「做什么 / 数据在哪 / 用什么手段 / 关掉会失去什么」。八个模块**不共享任何一行配置**，
 但同一个 app 可能被三层同时覆盖（见下一节），这是分层，不是重复。
 
 `a0` 与 `a0b` 手段相同（都是 `settings put`），拆开是因为**语义相反**：前者「少上报、少推荐」，
@@ -106,13 +107,14 @@ install.sh                  copy modules into /data/adb/modules (requires root)
 
 | id | 做什么 | 数据文件 | 手段 | 切到 restore 会失去什么 |
 |---|---|---|---|---|
-| `a0-privacy-settings` | 22 项系统开关：推荐 11 · 遥测与体验上报 8 · OAID/分享 ID 限制 2 · 云端网络推荐 1，外加 18 条 Deeplink 前缀拦截 | `keys.txt` `deeplink.json` | `settings put`，写后回读重试 | 个性化推荐、上报重新打开 |
+| `a0-privacy-settings` | 21 项系统开关（推荐 11 · 遥测与体验上报 8 · 分享 ID 1 · 云端网络推荐 1）+ OAID 空串限制语义 + 18 条 Deeplink 前缀拦截 | `keys.txt` `deeplink.json` | `settings put` / `delete`，写后回读重试 | 个性化推荐、OAID 跟踪、上报重新打开 |
 | `a0b-safety-off` | **16 项全是关掉 Honor 的安全检测**：HiSafeManager 广告/病毒/手机扫描 3 · 反诈提醒与云端核查 4 · 支付风险提醒 1 · WiFi 云端安全检测 1 · AI 诈骗/换脸/会中伪造检测 7 | `keys.txt` | `settings put`（同一手段，独立开关） | **诈骗提醒、病毒扫描、换脸检测全部回来**（这也正是默认要有它们的原因） |
 | `a1-privacy-ops` | 9 个系统/服务包不许读「你在用哪些 App」；百度网盘不要短信/通讯录/通话记录 | `usage-stats-pkgs.txt` `appops.conf` | `cmd appops` + `pm revoke` | 使用统计被读取，网盘恢复三项权限 |
 | `a2-honor-ads-freeze` | 9 个广告位宿主整包冻结 | `pkgs.txt` | `pm disable-user` | 负一屏、杂志锁屏、快应用/快游戏、元服务、壁纸、遥测推送全部复活 |
-| `a3-honor-ads-components` | 14 个包（13 系统应用 + 荣耀阅读）里的 134 个 `com.hihonor.adsdk.*` 组件禁用（129 落地 Activity + 5 适配器 Provider） | `targets.txt` | `pm disable`（组件级） | 广告落地页/激励视频能打开，包本身还在 |
+| `a3-honor-ads-components` | 14 个包（13 系统应用 + 荣耀阅读）里的 152 个 `com.hihonor.adsdk.*` 组件禁用（含 11.0.0.117 新增海外广告栈与穿山甲适配器） | `targets.txt` | `pm disable`（组件级） | 广告落地页/激励视频能打开，包本身还在 |
 | `a4-abox-lockdown` | 不让本机其他 App 扫到代理端口 | `lockdown.sh` 里的 `PORTS` | `iptables REJECT`（仅 `iif lo`） | 本机任意 App 可连 10810/65535，扫得出透明代理 |
-| `a5-notif-channels` | 关闭 32 条选定通知渠道，含营销及部分应用市场功能渠道 | `channels.tsv` | `app_process` + `NotificationManager.updateNotificationChannel` | 按清单中的 importance 恢复，并非完整原始渠道备份 |
+| `a5-notif-channels` | 关闭 38 条选定通知渠道（营销/推荐及少量应用市场渠道），安全读取原渠道不新建 | `channels.tsv` | `app_process` + `NotificationManager.updateNotificationChannel`（含 pmap 重试与 uid 回退） | 按清单中的 importance 恢复，并非完整原始渠道备份 |
+| `a6-antifraud-off` | 冻结反诈/杀毒插件宿主 `com.hihonor.securitypluginbase`（安天/360），关闭 AI 通话换脸/变声检测与 `hsm.policy.status` 云端策略下发 | `pkgs.txt` `keys.txt` | `pm disable-user` + `settings put` | 反诈插件宿主恢复运行，云端策略与通话检测恢复 |
 
 ### 重叠与分层
 
@@ -167,10 +169,11 @@ su -c 'ksud module disable a3-honor-ads-components'  # stop auto-applying
 su -c 'ksud module enable  a3-honor-ads-components'
 su -c 'ksud module uninstall a4-abox-lockdown'
 su -c 'ksud module action a5-notif-channels'      # 营销通知渠道：封禁 <-> 还原
+su -c 'ksud module action a6-antifraud-off'       # 反诈检测链路：关闭 <-> 恢复
 ```
 
-Execution order is alphabetical by module id, which is why the ids are `a0`…`a5`:
-the fragile `settings` writes run first, the heavy 134× `pm disable` runs later.
+Execution order is alphabetical by module id, which is why the ids are `a0`…`a6`:
+the fragile `settings` writes run first, the heavy 152× `pm disable` runs later.
 
 ## Safety notes
 
