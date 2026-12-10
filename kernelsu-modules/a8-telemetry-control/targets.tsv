@@ -1,0 +1,19 @@
+# group	package	label
+CROSS_VENDOR	com.mobiletools.systemhelper	SystemHelper
+COLOR_OS	com.oppo.ctautoregist	CTAutoRegist
+COLOR_OS	com.coloros.regservice	RegService
+COLOR_OS	com.oplus.olc	OLC
+XIAOMI	com.xiaomi.registration	AutoRegistration
+XIAOMI	com.miui.dmregservice	RegService
+XIAOMI	com.xiaomi.security.onetrack	SecurityOnetrackService
+XIAOMI	com.miui.misightservice	MiSightService
+XIAOMI	com.miui.analytics	Analytics
+VIVO	com.vivo.devicereg	Device Management
+HUAWEI	com.huawei.android.UEInfoCheck	UEInfoCheck
+HUAWEI	com.huawei.android.AutoRegSms	AutoRegSms
+HUAWEI	com.huawei.regservice	RegService
+HONOR	com.hihonor.android.UEInfoCheck	UEInfoCheck
+HONOR	com.hihonor.android.AutoRegSms	AutoRegSms
+HONOR	com.hihonor.regservice	RegService
+FLYME	com.meizu.regservice	RegService
+NUBIA	cn.nubia.register	RegisterApplication

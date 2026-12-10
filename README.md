@@ -64,7 +64,7 @@ and the KernelSU modules in this repo do that automatically the moment root appe
 ## Layout
 
 ```
-kernelsu-modules/          eight independent KernelSU modules (per-module table below)
+kernelsu-modules/          nine independent KernelSU modules (per-module table below)
 docs/
   01-persistence-model.md          what survives reboot vs what does not
   02-kernelsu-modules.md           module structure, execution order, four gotchas
@@ -202,3 +202,15 @@ security controls.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## 可选：Telemetry Control（本机构建，尚未手机验证）
+
+新增独立 [`a8-telemetry-control`](kernelsu-modules/a8-telemetry-control/README.md)：
+参考 TelemetryCleaner 的18项精确目录，默认选择荣耀三包/user0，提供可回滚停用、
+查询和显式单包保数据用户卸载。安装不改包，Action 切换停用/恢复，boot 初始关闭。
+原始状态/serial/包身份保存在模块外；冲突时停止，不改旧快照。
+
+详细边界、调用方式、回滚和源码归属见模块说明。此模块尚未安装或运行到手机；
+本机模型测试不代表已验证 Binder 兼容性或停止上报效果。独立打包运行
+`scripts/telemetry-control/package.sh`，定向目录安装入口为
+`sh install.sh SOURCE a8-telemetry-control`。旧批量入口会跳过 a8，避免安装时触发它。
