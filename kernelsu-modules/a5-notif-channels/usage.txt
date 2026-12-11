@@ -4,6 +4,13 @@ a5-notif-channels — 按 channel 封禁营销通知
   pkg <TAB> channelId <TAB> 原始importance <TAB> 显示名
   原始importance 只在 restore 时用来还原；新增行就多封一条，删行就不用管。
 
+判定方式（v1.5 起）:
+  不再解析 helper(ch.dex) 的 stdout。每次运行缓存一份
+  `dumpsys notification --noredact`，调用 helper 前后回读渠道的 mImportance，
+  并按 "AppSettings: <pkg> (<uid>)" 段限定范围（同一个 channel id 会出现在多个包）。
+  已达标(apply=0 / restore=原始值)的渠道直接跳过；渠道未创建记 MISS；改完再回读，
+  不一致才记 FAIL。因此日志 ok/miss/fail 反映真实状态，不再因 helper 输出丢失而整片报 fail。
+
 查看当前状态:
   su -c 'dumpsys notification --noredact | grep -A12 "AppSettings: com.zhihu.android"'
 

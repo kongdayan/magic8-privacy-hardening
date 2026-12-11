@@ -7,5 +7,5 @@ CUR=$(cat "$MODDIR/state" 2>/dev/null); [ -z "$CUR" ] && CUR=apply
 if [ "$CUR" = apply ]; then NEW=restore; else NEW=apply; fi
 echo "$NEW" > "$MODDIR/state"
 sh "$MODDIR/service.sh"
-[ "$NEW" = restore ] && echo "已恢复全部 adsdk 组件" || echo "已禁用全部 adsdk 组件"
+[ "$NEW" = restore ] && echo "已恢复全部广告组件" || echo "已禁用全部广告组件"
 echo "state=$NEW"
