@@ -1,3 +1,5 @@
 secure ai_face_call_detect_switch 0
 secure ai_voice_call_detect_switch 0
 system hsm.policy.status 0
+secure anti_fraud_super_protect_status 0
+secure screen_sharing_protect_check 0
