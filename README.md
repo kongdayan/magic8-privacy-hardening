@@ -107,14 +107,14 @@ install.sh                  copy modules into /data/adb/modules (requires root)
 
 | id | 做什么 | 数据文件 | 手段 | 切到 restore 会失去什么 |
 |---|---|---|---|---|
-| `a0-privacy-settings` | 21 项系统开关（推荐 11 · 遥测与体验上报 8 · 分享 ID 1 · 云端网络推荐 1）+ OAID 空串限制语义 + 18 条 Deeplink 前缀拦截 | `keys.txt` `deeplink.json` | `settings put` / `delete`，写后回读重试 | 个性化推荐、OAID 跟踪、上报重新打开 |
-| `a0b-safety-off` | **16 项全是关掉 Honor 的安全检测**：HiSafeManager 广告/病毒/手机扫描 3 · 反诈提醒与云端核查 4 · 支付风险提醒 1 · WiFi 云端安全检测 1 · AI 诈骗/换脸/会中伪造检测 7 | `keys.txt` | `settings put`（同一手段，独立开关） | **诈骗提醒、病毒扫描、换脸检测全部回来**（这也正是默认要有它们的原因） |
+| `a0-privacy-settings` | 21 项系统开关（推荐 11 · 遥测与体验上报 8 · 分享 ID 1 · 云端网络推荐 1）+ OAID 空串限制语义 + 18 条 Deeplink 前缀拦截 | `keys.txt` `deeplink.json` | `settings put` / `delete`，写后回读重试；开机后 +2m/+10m/+30m/+2h 有界复查（`driftwatch.sh`，`network_recommendations_enabled` 系统硬编码不回写） | 个性化推荐、OAID 跟踪、上报重新打开 |
+| `a0b-safety-off` | **16 项全是关掉 Honor 的安全检测**：HiSafeManager 广告/病毒/手机扫描 3 · 反诈提醒与云端核查 4 · 支付风险提醒 1 · WiFi 云端安全检测 1 · AI 诈骗/换脸/会中伪造检测 7 | `keys.txt` | `settings put`（同一手段，独立开关）+ 有界复查 `driftwatch.sh`（支付风险提醒会被手机管家写回） | **诈骗提醒、病毒扫描、换脸检测全部回来**（这也正是默认要有它们的原因） |
 | `a1-privacy-ops` | 9 个系统/服务包不许读「你在用哪些 App」；百度网盘不要短信/通讯录/通话记录 | `usage-stats-pkgs.txt` `appops.conf` | `cmd appops` + `pm revoke` | 使用统计被读取，网盘恢复三项权限 |
 | `a2-honor-ads-freeze` | 9 个广告位宿主整包冻结 | `pkgs.txt` | `pm disable-user` | 负一屏、杂志锁屏、快应用/快游戏、元服务、壁纸、遥测推送全部复活 |
-| `a3-honor-ads-components` | 14 个包（13 系统应用 + 荣耀阅读）里的 152 个 `com.hihonor.adsdk.*` 组件禁用（含 11.0.0.117 新增海外广告栈与穿山甲适配器） | `targets.txt` | `pm disable`（组件级） | 广告落地页/激励视频能打开，包本身还在 |
+| `a3-honor-ads-components` | 17 个系统应用里的 262 个广告组件禁用：荣耀 `com.hihonor.adsdk.*` + 系统应用内嵌第三方广告 SDK（穿山甲/广点通/AdMob/Mintegral/AppLovin）；输入法只禁 Activity，provider 仅禁 authority 明确属于广告 SDK 的；不存在的组件记 `miss` 跳过 | `targets.txt` | `pm disable`（组件级） | 广告落地页/激励视频能打开，包本身还在 |
 | `a4-abox-lockdown` | 不让本机其他 App 扫到代理端口 | `lockdown.sh` 里的 `PORTS` | `iptables REJECT`（仅 `iif lo`） | 本机任意 App 可连 10810/65535，扫得出透明代理 |
-| `a5-notif-channels` | 关闭 38 条选定通知渠道（营销/推荐及少量应用市场渠道），安全读取原渠道不新建 | `channels.tsv` | `app_process` + `NotificationManager.updateNotificationChannel`（含 pmap 重试与 uid 回退） | 按清单中的 importance 恢复，并非完整原始渠道备份 |
-| `a6-antifraud-off` | 冻结反诈/杀毒插件宿主 `com.hihonor.securitypluginbase`（安天/360），关闭 AI 通话换脸/变声检测与 `hsm.policy.status` 云端策略下发 | `pkgs.txt` `keys.txt` | `pm disable-user` + `settings put` | 反诈插件宿主恢复运行，云端策略与通话检测恢复 |
+| `a5-notif-channels` | 关闭 38 条选定通知渠道（营销/推荐及少量应用市场渠道），安全读取原渠道不新建；结果以 `dumpsys notification` 按 `AppSettings: <pkg> (<uid>)` 段回读判定，已达标的跳过 | `channels.tsv` | `app_process` + `NotificationManager.updateNotificationChannel`（含 pmap 重试与 uid 回退） | 按清单中的 importance 恢复，并非完整原始渠道备份 |
+| `a6-antifraud-off` | 冻结反诈/杀毒插件宿主 `com.hihonor.securitypluginbase`（安天/360）；禁用手机管家等 5 个包里 28 个反诈/杀毒后台服务与云配置接收器（不动 Activity/Provider）；关闭 5 项反诈开关 + 有界复查（`hsm.policy.status` 会被手机管家云端策略写回） | `pkgs.txt` `components.txt` `keys.txt` | `pm disable-user` + `pm disable`（组件级）+ `settings put` | 反诈插件宿主恢复运行，云端策略与通话检测恢复 |
 
 ### 重叠与分层
 
@@ -173,7 +173,7 @@ su -c 'ksud module action a6-antifraud-off'       # 反诈检测链路：关闭 
 ```
 
 Execution order is alphabetical by module id, which is why the ids are `a0`…`a6`:
-the fragile `settings` writes run first, the heavy 152× `pm disable` runs later.
+the fragile `settings` writes run first, the heavy 262× `pm disable` runs later.
 
 ## Safety notes
 
