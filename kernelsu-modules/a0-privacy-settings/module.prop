@@ -1,6 +1,6 @@
 id=a0-privacy-settings
 name=减少推荐与上报
-version=1.4
-versionCode=5
+version=1.5
+versionCode=6
 author=kongdayan
 description=自动减少系统推荐、体验上报和广告标识使用，并限制部分应用跳转。包含 21 项开关、OAID 空串限制语义和 18 条跳转规则；厂商检测提醒由独立模块管理。
