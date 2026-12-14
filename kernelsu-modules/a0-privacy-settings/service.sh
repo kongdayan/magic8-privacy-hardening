@@ -44,3 +44,8 @@ fi
 DP=$(cat "$MODDIR/deeplink.json" 2>/dev/null)
 if [ -n "$DP" ] && [ "$(sget secure intercept_deeplink_protocols)" != "$DP" ]; then sput secure intercept_deeplink_protocols "$DP"; fi
 log "done state=apply rebound=$F oaid_limit=[$(sget secure oaid_limit_state)]"
+
+# 启动有界漂移复查（detached、pidfile 去重；restore 时由 action.sh 杀掉）。
+# 最后两个参数标记硬编码键 global/network_recommendations_enabled：只记一次值、不再回写。
+setsid sh "$MODDIR/driftwatch.sh" "$MODDIR" global network_recommendations_enabled >/dev/null 2>&1 </dev/null &
+log "driftwatch launched"

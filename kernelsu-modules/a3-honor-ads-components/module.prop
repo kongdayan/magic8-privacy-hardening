@@ -1,6 +1,6 @@
 id=a3-honor-ads-components
 name=关闭荣耀广告组件
-version=1.4
-versionCode=5
+version=1.5
+versionCode=6
 author=kongdayan
-description=自动停用 14 个包（13 个系统应用 + 荣耀阅读）中的 152 个荣耀广告页面和适配组件（含 11.0.0.117 新增海外广告栈与穿山甲适配器），保留应用本体。不扩大到第三方广告 SDK；广告网络请求由其他规则处理。
+description=自动停用 17 个系统应用中的 262 个广告组件：荣耀 adsdk 落地页/适配器 + 系统应用内嵌的第三方广告 SDK（穿山甲 Pangle/CSJ、腾讯 GDT、AdMob/Mintegral/AppLovin）。仅禁用广告 Activity/Service/Receiver 及 authority 明确属于广告 SDK 的 Provider；IME（百度/搜狗输入法）只禁用 Activity，保留 service/provider；magicvoice 的 Pangle 插件框架 provider 保留（可能承载非广告插件）。广告网络请求仍由其他规则处理。

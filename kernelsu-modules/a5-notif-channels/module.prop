@@ -1,6 +1,6 @@
 id=a5-notif-channels
 name=减少营销通知
-version=1.4
-versionCode=5
+version=1.5
+versionCode=6
 author=kongdayan
-description=按精确清单管理 38 个通知渠道（营销/推荐 + 少量应用市场通知）。安全读取原渠道、仅改重要性，不新建渠道；修复 pm 繁忙时的 pmap 重试与 uid 回退查询。
+description=按精确清单管理 38 个通知渠道（营销/推荐 + 少量应用市场通知）。安全读取原渠道、仅改重要性，不新建渠道；结果判定改为 dumpsys 回读重要性（不再依赖 helper stdout），已达标则跳过、未创建的记 miss 待 App 重建后再封，修复误报 fail 的问题。

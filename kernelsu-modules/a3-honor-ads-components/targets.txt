@@ -1,3 +1,10 @@
+# a3-honor-ads-components targets.txt
+# 每行格式: <package>/<component>，禁用组件级广告入口（pm disable --user 0）。
+# 荣耀 adsdk 组件 + 系统应用内嵌第三方广告 SDK（Pangle/CSJ、腾讯 GDT、AdMob/Mintegral/AppLovin）
+# 仅禁用广告 Activity/Service/Receiver 及权威(Authority)明确属于广告 SDK 的 Provider。
+#
+
+# com.hihonor.intelligentmessage — 智慧消息 — 荣耀 adsdk
 com.hihonor.intelligentmessage/com.hihonor.adsdk.base.widget.web.WebVideoActivity
 com.hihonor.intelligentmessage/com.hihonor.adsdk.base.widget.web.WebCommonActivity
 com.hihonor.intelligentmessage/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
@@ -6,6 +13,8 @@ com.hihonor.intelligentmessage/com.hihonor.adsdk.base.download.marketdownload.Op
 com.hihonor.intelligentmessage/com.hihonor.adsdk.base.permission.PermissionActivity
 com.hihonor.intelligentmessage/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
 com.hihonor.intelligentmessage/com.hihonor.adsdk.app.ui.MessageAdsActivity
+
+# com.hihonor.android.thememanager — 主题 — 荣耀 adsdk + Pangle/AppLovin/Mintegral 广告 SDK
 com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.interstitial.InterstitialActivity
 com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.base.widget.web.WebVideoActivity
 com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.base.widget.web.WebCommonActivity
@@ -24,6 +33,54 @@ com.hihonor.android.thememanager/com.hihonor.adsdk.base.download.marketdownload.
 com.hihonor.android.thememanager/com.hihonor.adsdk.base.permission.PermissionActivity
 com.hihonor.android.thememanager/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
 com.hihonor.android.thememanager/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
+com.hihonor.android.thememanager/com.hihonor.adsdk.adapter.tt.TtAdapterProvider
+com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.admob.AdmobAdapterProvider
+com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.applovin.AppLovinAdapterProvider
+com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.mintegral.MintegralAdapterProvider
+com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.yandex.YandexAdapterProvider
+com.hihonor.android.thememanager/com.ss.android.downloadlib.activity.TTDelegateActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.core.activity.base.TTNativePageActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.core.activity.base.TTWebPageActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.core.activity.base.TTSevenScreenWebPageActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.core.activity.base.TTVideoWebPageActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.core.activity.base.TTVideoScrollWebPageActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.core.activity.base.TTDelegateActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.core.component.reward.activity.TTFullScreenVideoActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoLandscapeActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.core.component.reward.activity.TTFullScreenVideoLandscapeActivity
+com.hihonor.android.thememanager/com.bytedance.sdk.openadsdk.TTFileProvider
+com.hihonor.android.thememanager/com.applovin.adview.AppLovinFullscreenActivity
+com.hihonor.android.thememanager/com.applovin.adview.AppLovinFullscreenImmersiveActivity
+com.hihonor.android.thememanager/com.applovin.sdk.AppLovinWebViewActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerDetailActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerMultiAdActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerAdUnitsListActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerAdUnitDetailActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerCmpNetworksListActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerTcfInfoListActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerTcfStringActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerTestModeNetworkActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerUnifiedFlowActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity
+com.hihonor.android.thememanager/com.applovin.mediation.MaxDebuggerAxonEventsListActivity
+com.hihonor.android.thememanager/com.applovin.creative.MaxCreativeDebuggerActivity
+com.hihonor.android.thememanager/com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity
+com.hihonor.android.thememanager/com.mbridge.msdk.config.activity.MBRewardVideoActivity
+com.hihonor.android.thememanager/com.mbridge.msdk.activity.MBCommonActivity
+com.hihonor.android.thememanager/com.mbridge.msdk.out.LoadingActivity
+com.hihonor.android.thememanager/com.mbridge.msdk.reward.player.MBRewardVideoActivity
+com.hihonor.android.thememanager/com.applovin.impl.adview.activity.FullscreenAdService
+com.hihonor.android.thememanager/com.applovin.impl.adview.activity.AppRestartDuringAdDetectionService
+com.hihonor.android.thememanager/com.mbridge.msdk.foundation.same.broadcast.NetWorkChangeReceiver
+com.hihonor.android.thememanager/com.applovin.sdk.AppLovinInitProvider
+com.hihonor.android.thememanager/com.mbridge.msdk.config.component.status.MBComponentLifecycleProvider
+
+# com.hihonor.hndockbar — 智慧多窗(dockbar) — 荣耀 adsdk
 com.hihonor.hndockbar/com.hihonor.adsdk.base.widget.web.WebVideoActivity
 com.hihonor.hndockbar/com.hihonor.adsdk.base.widget.web.WebCommonActivity
 com.hihonor.hndockbar/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
@@ -31,6 +88,8 @@ com.hihonor.hndockbar/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
 com.hihonor.hndockbar/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
 com.hihonor.hndockbar/com.hihonor.adsdk.base.permission.PermissionActivity
 com.hihonor.hndockbar/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
+
+# com.android.packageinstaller — 软件包安装器 — 荣耀 adsdk
 com.android.packageinstaller/com.hihonor.adsdk.base.widget.web.WebVideoActivity
 com.android.packageinstaller/com.hihonor.adsdk.base.widget.web.WebCommonActivity
 com.android.packageinstaller/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
@@ -38,6 +97,8 @@ com.android.packageinstaller/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
 com.android.packageinstaller/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
 com.android.packageinstaller/com.hihonor.adsdk.base.permission.PermissionActivity
 com.android.packageinstaller/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
+
+# com.honor.browser — 浏览器 — 荣耀 adsdk
 com.honor.browser/com.hihonor.adsdk.app.ui.MessageAdsActivity
 com.honor.browser/com.hihonor.adsdk.interstitial.InterstitialActivity
 com.honor.browser/com.hihonor.adsdk.reward.RewardActivity
@@ -48,7 +109,8 @@ com.honor.browser/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
 com.honor.browser/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
 com.honor.browser/com.hihonor.adsdk.base.permission.PermissionActivity
 com.honor.browser/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
-com.honor.browser/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
+
+# com.sohu.inputmethod.sogou.honor — 搜狗输入法(荣耀) — 荣耀 adsdk（IME：仅 Activity）
 com.sohu.inputmethod.sogou.honor/com.hihonor.adsdk.reward.RewardActivity
 com.sohu.inputmethod.sogou.honor/com.hihonor.adsdk.app.ui.MessageAdsActivity
 com.sohu.inputmethod.sogou.honor/com.hihonor.adsdk.base.widget.web.WebVideoActivity
@@ -58,6 +120,8 @@ com.sohu.inputmethod.sogou.honor/com.hihonor.adsdk.base.dialog.DateFlowTipActivi
 com.sohu.inputmethod.sogou.honor/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
 com.sohu.inputmethod.sogou.honor/com.hihonor.adsdk.base.permission.PermissionActivity
 com.sohu.inputmethod.sogou.honor/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
+
+# com.hihonor.android.totemweather — 天气 — 荣耀 adsdk
 com.hihonor.android.totemweather/com.hihonor.adsdk.reward.RewardActivity
 com.hihonor.android.totemweather/com.hihonor.adsdk.interstitial.InterstitialActivity
 com.hihonor.android.totemweather/com.hihonor.adsdk.base.widget.web.WebVideoActivity
@@ -68,6 +132,8 @@ com.hihonor.android.totemweather/com.hihonor.adsdk.base.download.marketdownload.
 com.hihonor.android.totemweather/com.hihonor.adsdk.base.permission.PermissionActivity
 com.hihonor.android.totemweather/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
 com.hihonor.android.totemweather/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
+
+# com.hihonor.hncloud — 荣耀云空间 — 荣耀 adsdk
 com.hihonor.hncloud/com.hihonor.adsdk.reward.RewardActivity
 com.hihonor.hncloud/com.hihonor.adsdk.base.widget.web.WebVideoActivity
 com.hihonor.hncloud/com.hihonor.adsdk.base.widget.web.WebCommonActivity
@@ -76,6 +142,8 @@ com.hihonor.hncloud/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
 com.hihonor.hncloud/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
 com.hihonor.hncloud/com.hihonor.adsdk.base.permission.PermissionActivity
 com.hihonor.hncloud/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
+
+# com.hihonor.scenariomanager — 智慧场景 — 荣耀 adsdk
 com.hihonor.scenariomanager/com.hihonor.adsdk.base.widget.web.WebVideoActivity
 com.hihonor.scenariomanager/com.hihonor.adsdk.base.widget.web.WebCommonActivity
 com.hihonor.scenariomanager/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
@@ -83,6 +151,9 @@ com.hihonor.scenariomanager/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
 com.hihonor.scenariomanager/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
 com.hihonor.scenariomanager/com.hihonor.adsdk.base.permission.PermissionActivity
 com.hihonor.scenariomanager/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
+com.hihonor.scenariomanager/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
+
+# com.hihonor.wallet — 钱包 — 荣耀 adsdk + Pangle
 com.hihonor.wallet/com.hihonor.adsdk.reward.RewardActivity
 com.hihonor.wallet/com.hihonor.adsdk.interstitial.InterstitialActivity
 com.hihonor.wallet/com.hihonor.adsdk.base.widget.web.WebVideoActivity
@@ -93,6 +164,21 @@ com.hihonor.wallet/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPage
 com.hihonor.wallet/com.hihonor.adsdk.base.permission.PermissionActivity
 com.hihonor.wallet/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
 com.hihonor.wallet/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
+com.hihonor.wallet/com.hihonor.adsdk.adapter.tt.TtAdapterProvider
+com.hihonor.wallet/com.ss.android.downloadlib.activity.TTDelegateActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.core.activity.base.TTNativePageActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.core.activity.base.TTWebPageActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.core.activity.base.TTSevenScreenWebPageActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.core.activity.base.TTVideoWebPageActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.core.activity.base.TTVideoScrollWebPageActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.core.activity.base.TTDelegateActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.core.component.reward.activity.TTFullScreenVideoActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoLandscapeActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.core.component.reward.activity.TTFullScreenVideoLandscapeActivity
+com.hihonor.wallet/com.bytedance.sdk.openadsdk.TTFileProvider
+
+# com.hihonor.calendar — 日历 — 荣耀 adsdk
 com.hihonor.calendar/com.hihonor.adsdk.base.widget.web.WebVideoActivity
 com.hihonor.calendar/com.hihonor.adsdk.base.widget.web.WebCommonActivity
 com.hihonor.calendar/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
@@ -101,6 +187,8 @@ com.hihonor.calendar/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPa
 com.hihonor.calendar/com.hihonor.adsdk.base.permission.PermissionActivity
 com.hihonor.calendar/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
 com.hihonor.calendar/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
+
+# com.hihonor.search — 全局搜索 — 荣耀 adsdk + Pangle/Mintegral
 com.hihonor.search/com.hihonor.adsdk.base.widget.web.WebVideoActivity
 com.hihonor.search/com.hihonor.adsdk.base.widget.web.WebCommonActivity
 com.hihonor.search/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
@@ -108,30 +196,6 @@ com.hihonor.search/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
 com.hihonor.search/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
 com.hihonor.search/com.hihonor.adsdk.base.permission.PermissionActivity
 com.hihonor.search/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
-com.baidu.input_hihonor/com.hihonor.adsdk.reward.RewardActivity
-com.baidu.input_hihonor/com.hihonor.adsdk.app.ui.MessageAdsActivity
-com.baidu.input_hihonor/com.hihonor.adsdk.base.widget.web.WebVideoActivity
-com.baidu.input_hihonor/com.hihonor.adsdk.base.widget.web.WebCommonActivity
-com.baidu.input_hihonor/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
-com.baidu.input_hihonor/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
-com.baidu.input_hihonor/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
-com.baidu.input_hihonor/com.hihonor.adsdk.base.permission.PermissionActivity
-com.baidu.input_hihonor/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
-com.hihonor.android.thememanager/com.hihonor.adsdk.adapter.tt.TtAdapterProvider
-com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.admob.AdmobAdapterProvider
-com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.applovin.AppLovinAdapterProvider
-com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.mintegral.MintegralAdapterProvider
-com.hihonor.android.thememanager/com.hihonor.adsdk.oversea.adapter.yandex.YandexAdapterProvider
-com.hihonor.dz.reader/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
-com.hihonor.dz.reader/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
-com.hihonor.dz.reader/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
-com.hihonor.dz.reader/com.hihonor.adsdk.base.permission.PermissionActivity
-com.hihonor.dz.reader/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
-com.hihonor.dz.reader/com.hihonor.adsdk.base.widget.web.WebCommonActivity
-com.hihonor.dz.reader/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
-com.hihonor.dz.reader/com.hihonor.adsdk.base.widget.web.WebVideoActivity
-com.hihonor.dz.reader/com.hihonor.adsdk.interstitial.InterstitialActivity
-com.hihonor.dz.reader/com.hihonor.adsdk.reward.RewardActivity
 com.hihonor.search/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
 com.hihonor.search/com.hihonor.adsdk.oversea.adapter.admob.AdmobAdapterProvider
 com.hihonor.search/com.hihonor.adsdk.oversea.adapter.mintegral.MintegralAdapterProvider
@@ -148,5 +212,90 @@ com.hihonor.search/com.hihonor.adsdk.oversea.base.permission.PermissionActivity
 com.hihonor.search/com.hihonor.adsdk.oversea.base.widget.web.WebCommonActivity
 com.hihonor.search/com.hihonor.adsdk.oversea.base.widget.web.WebPermissionsActivity
 com.hihonor.search/com.hihonor.adsdk.oversea.base.widget.web.WebVideoActivity
-com.hihonor.wallet/com.hihonor.adsdk.adapter.tt.TtAdapterProvider
-com.hihonor.scenariomanager/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTCeilingLandingPageActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.IABLandingPageActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTLandingPageActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTPlayableLandingPageActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTVideoLandingPageLink2Activity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTHistoryLandingPageActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTHistoryActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTDelegateActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTWebsiteActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTAppOpenAdActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTAppOpenAdTransActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTRewardVideoActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.TTRewardWebActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.TTFullWebActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTRewardExpressVideoActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTFullScreenVideoActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTFullScreenExpressVideoActivity
+com.hihonor.search/com.bytedance.sdk.openadsdk.activity.single.TTAdActivity
+com.hihonor.search/com.mbridge.msdk.config.activity.MBRewardVideoActivity
+com.hihonor.search/com.mbridge.msdk.activity.MBCommonActivity
+com.hihonor.search/com.mbridge.msdk.out.LoadingActivity
+com.hihonor.search/com.mbridge.msdk.reward.player.MBRewardVideoActivity
+com.hihonor.search/com.mbridge.msdk.foundation.same.broadcast.NetWorkChangeReceiver
+com.hihonor.search/com.mbridge.msdk.config.component.status.MBComponentLifecycleProvider
+
+# com.baidu.input_hihonor — 百度输入法(荣耀) — 荣耀 adsdk + GDT（IME：仅 Activity）
+com.baidu.input_hihonor/com.hihonor.adsdk.reward.RewardActivity
+com.baidu.input_hihonor/com.hihonor.adsdk.app.ui.MessageAdsActivity
+com.baidu.input_hihonor/com.hihonor.adsdk.base.widget.web.WebVideoActivity
+com.baidu.input_hihonor/com.hihonor.adsdk.base.widget.web.WebCommonActivity
+com.baidu.input_hihonor/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
+com.baidu.input_hihonor/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
+com.baidu.input_hihonor/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
+com.baidu.input_hihonor/com.hihonor.adsdk.base.permission.PermissionActivity
+com.baidu.input_hihonor/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
+com.baidu.input_hihonor/com.qq.e.ads.PortraitADActivity
+com.baidu.input_hihonor/com.qq.e.ads.LandscapeADActivity
+com.baidu.input_hihonor/com.qq.e.ads.ADActivity
+com.baidu.input_hihonor/com.qq.e.ads.RewardvideoPortraitADActivity
+com.baidu.input_hihonor/com.qq.e.ads.RewardvideoLandscapeADActivity
+com.baidu.input_hihonor/com.qq.e.ads.DialogActivity
+
+# com.hihonor.dz.reader — 荣耀阅读 — 荣耀 adsdk + GDT
+com.hihonor.dz.reader/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.permission.PermissionActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.promotion.trial.OpenTrialGamePageActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.widget.web.WebCommonActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.base.widget.web.WebVideoActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.interstitial.InterstitialActivity
+com.hihonor.dz.reader/com.hihonor.adsdk.reward.RewardActivity
+com.hihonor.dz.reader/com.qq.e.ads.ADActivity
+com.hihonor.dz.reader/com.qq.e.ads.DialogActivity
+com.hihonor.dz.reader/com.qq.e.ads.RewardvideoLandscapeADActivity
+com.hihonor.dz.reader/com.qq.e.ads.LandscapeADActivity
+com.hihonor.dz.reader/com.qq.e.ads.PortraitADActivity
+com.hihonor.dz.reader/com.qq.e.ads.RewardvideoPortraitADActivity
+com.hihonor.dz.reader/com.qq.e.comm.DownloadService
+com.hihonor.dz.reader/com.qq.e.comm.GDTFileProvider
+
+# com.hihonor.magichome — 荣耀智慧生活(MagicHome) — 荣耀 adsdk
+com.hihonor.magichome/com.hihonor.adsdk.reward.RewardActivity
+com.hihonor.magichome/com.hihonor.adsdk.interstitial.InterstitialActivity
+com.hihonor.magichome/com.hihonor.adsdk.base.widget.web.WebVideoActivity
+com.hihonor.magichome/com.hihonor.adsdk.base.widget.web.WebCommonActivity
+com.hihonor.magichome/com.hihonor.adsdk.base.widget.web.WebPermissionsActivity
+com.hihonor.magichome/com.hihonor.adsdk.base.dialog.DateFlowTipActivity
+com.hihonor.magichome/com.hihonor.adsdk.base.download.marketdownload.OpenMarketPageActivity
+com.hihonor.magichome/com.hihonor.adsdk.base.permission.PermissionActivity
+com.hihonor.magichome/com.hihonor.adsdk.base.dialog.InstallNotifyActivity
+
+# com.hihonor.magicvoice — 荣耀智慧语音(YOYO) — Pangle（仅 Activity/Service，provider 保留）
+com.hihonor.magicvoice/com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity
+com.hihonor.magicvoice/com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity
+com.hihonor.magicvoice/com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T
+com.hihonor.magicvoice/com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity
+com.hihonor.magicvoice/com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity
+com.hihonor.magicvoice/com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T
+com.hihonor.magicvoice/com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity
+com.hihonor.magicvoice/com.bytedance.sdk.openadsdk.downloadnew.ApiDownloadHandleNotificationActivity
+com.hihonor.magicvoice/com.bytedance.sdk.openadsdk.downloadnew.ApiDownloadHandlerService
+
+# com.hihonor.youku.video — 荣耀视频(优酷) — Pangle
+com.hihonor.youku.video/com.bytedance.sdk.openadsdk.TTFileProvider
+com.hihonor.youku.video/com.bytedance.sdk.openadsdk.multipro.TTMultiProvider

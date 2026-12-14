@@ -36,3 +36,9 @@ done < "$MODDIR/keys.txt"
 
 log "done state=$STATE rebound=$F"
 echo "state=$STATE rebound=$F"
+
+# 启动有界漂移复查（detached、pidfile 去重；restore 时由 action.sh 杀掉）
+if [ "$STATE" = apply ]; then
+  setsid sh "$MODDIR/driftwatch.sh" "$MODDIR" >/dev/null 2>&1 </dev/null &
+  log "driftwatch launched"
+fi
