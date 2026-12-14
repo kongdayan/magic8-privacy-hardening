@@ -5,11 +5,22 @@ set -u
 SRC=${1:-/data/local/tmp/kmods}
 DST=/data/adb/modules
 
+# Explicit a8 path: never replay earlier modules, clear disable, or apply during install.
+if [ "${2:-}" = a8-telemetry-control ]; then
+  HERE=$(cd "$(dirname "$0")" && pwd)
+  exec sh "$HERE/scripts/telemetry-control/install-module.sh" "$SRC/a8-telemetry-control"
+fi
+[ -z "${2:-}" ] || { echo "unknown module selection: $2"; exit 1; }
+
 [ -d "$SRC" ] || { echo "source dir not found: $SRC"; exit 1; }
 [ "$(id -u)" = "0" ] || { echo "must run as root"; exit 1; }
 
 for d in "$SRC"/*/; do
   m=$(basename "$d")
+  if [ "$m" = a8-telemetry-control ]; then
+    echo "==> $m skipped; install it explicitly: sh install.sh SOURCE a8-telemetry-control"
+    continue
+  fi
   echo "==> $m"
   mkdir -p "$DST/$m"
   cp -f "$d"* "$DST/$m"/ 2>/dev/null

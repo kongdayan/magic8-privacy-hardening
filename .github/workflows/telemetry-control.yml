@@ -1,0 +1,23 @@
+name: Telemetry Control host checks
+on:
+  push:
+    paths: ['kernelsu-modules/a8-telemetry-control/**', 'scripts/telemetry-control/**', 'tests/telemetry-control/**', 'install.sh', '.github/workflows/telemetry-control.yml']
+  pull_request:
+    paths: ['kernelsu-modules/a8-telemetry-control/**', 'scripts/telemetry-control/**', 'tests/telemetry-control/**', 'install.sh', '.github/workflows/telemetry-control.yml']
+permissions:
+  contents: read
+jobs:
+  host-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: POSIX shell syntax
+        run: |
+          sh -n install.sh
+          sh -n scripts/telemetry-control/install-module.sh
+          for file in kernelsu-modules/a8-telemetry-control/*.sh; do sh -n "$file"; done
+          bash -n scripts/telemetry-control/build.sh scripts/telemetry-control/package.sh
+      - name: Host transaction models (no Android/device access)
+        run: python3 tests/telemetry-control/test_transactions.py
+      - name: Verify standalone ZIP
+        run: scripts/telemetry-control/package.sh

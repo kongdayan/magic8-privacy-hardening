@@ -2,3 +2,5 @@
 *.log
 backup.local.tsv
 snapshots/*/
+dist/
+__pycache__/

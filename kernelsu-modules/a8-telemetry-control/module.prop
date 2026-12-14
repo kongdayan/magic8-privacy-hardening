@@ -1,0 +1,6 @@
+id=a8-telemetry-control
+name=可回滚遥测包停用（需手动应用）
+version=0.1.0
+versionCode=1
+author=kongdayan
+description=18项精确包名目录；默认仅荣耀3包、user0。先备份原始启用状态，再DONT_KILL_APP停用并核验。安装不改包；管理器操作按钮切换停用/恢复，不自动卸载；通过ctl.sh显式应用/恢复。未在手机验证。
