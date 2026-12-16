@@ -91,6 +91,24 @@ for s in $SCHED; do
       failed=$((failed+1))
     fi
   done < "$MODDIR/keys.txt"
+  # MagicOS 11 OAID 限制态语义：仅空串 "" 为限制态（不在 keys.txt 中）；
+  # 禁止删除或清空 secure/oaid，以免触发 com.hihonor.id 重建并写回 false。
+  cur_oaid=$(sget secure oaid_limit_state)
+  if [ "$cur_oaid" != "" ] && [ "$cur_oaid" != "null" ]; then
+    ok=0; i=0
+    while [ $i -lt 3 ]; do
+      sput secure oaid_limit_state ""
+      [ "$(sget secure oaid_limit_state)" = "" ] && { ok=1; break; }
+      i=$((i+1)); sleep 1
+    done
+    if [ $ok -eq 1 ]; then
+      log "DRIFT secure/oaid_limit_state got=$cur_oaid -> fixed (check $checks)"
+      fixed=$((fixed+1))
+    else
+      log "DRIFT secure/oaid_limit_state got=$cur_oaid -> failed got=$(sget secure oaid_limit_state) (check $checks)"
+      failed=$((failed+1))
+    fi
+  fi
 done
 log "driftwatch done checks=$checks fixed=$fixed failed=$failed"
 exit 0

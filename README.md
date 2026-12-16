@@ -107,7 +107,7 @@ install.sh                  copy modules into /data/adb/modules (requires root)
 
 | id | 做什么 | 数据文件 | 手段 | 切到 restore 会失去什么 |
 |---|---|---|---|---|
-| `a0-privacy-settings` | 21 项系统开关（推荐 11 · 遥测与体验上报 8 · 分享 ID 1 · 云端网络推荐 1）+ OAID 空串限制语义 + 18 条 Deeplink 前缀拦截 | `keys.txt` `deeplink.json` | `settings put` / `delete`，写后回读重试；开机后 +2m/+10m/+30m/+2h 有界复查（`driftwatch.sh`，`network_recommendations_enabled` 系统硬编码不回写） | 个性化推荐、OAID 跟踪、上报重新打开 |
+| `a0-privacy-settings` | 21 项系统开关（推荐 11 · 遥测与体验上报 8 · 分享 ID 1 · 云端网络推荐 1）+ OAID 空串限制语义 + 18 条 Deeplink 前缀拦截 | `keys.txt` `deeplink.json` | `settings put` / `delete`，写后回读重试；开机后 +2m/+10m/+30m/+2h 有界复查（`driftwatch.sh`，含 `secure/oaid_limit_state` 空串漂移校验；`network_recommendations_enabled` 系统硬编码不回写） | 个性化推荐、OAID 跟踪、上报重新打开 |
 | `a0b-safety-off` | **16 项全是关掉 Honor 的安全检测**：HiSafeManager 广告/病毒/手机扫描 3 · 反诈提醒与云端核查 4 · 支付风险提醒 1 · WiFi 云端安全检测 1 · AI 诈骗/换脸/会中伪造检测 7 | `keys.txt` | `settings put`（同一手段，独立开关）+ 有界复查 `driftwatch.sh`（支付风险提醒会被手机管家写回） | **诈骗提醒、病毒扫描、换脸检测全部回来**（这也正是默认要有它们的原因） |
 | `a1-privacy-ops` | 9 个系统/服务包不许读「你在用哪些 App」；百度网盘不要短信/通讯录/通话记录 | `usage-stats-pkgs.txt` `appops.conf` | `cmd appops` + `pm revoke` | 使用统计被读取，网盘恢复三项权限 |
 | `a2-honor-ads-freeze` | 9 个广告位宿主整包冻结 | `pkgs.txt` | `pm disable-user` | 负一屏、杂志锁屏、快应用/快游戏、元服务、壁纸、遥测推送全部复活 |
